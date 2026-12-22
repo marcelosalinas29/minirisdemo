@@ -44,7 +44,7 @@ interface ClinicStore {
 }
 
 const APPOINTMENTS_WINDOW_DAYS = 180;
-const APPOINTMENT_LIST_COLUMNS = 'id, patient_id, study_type, status, date, time, observations, reported_by, asistio, arrival_state, created_at, created_by, doctor_id, es_sobreturno, sobreturno_acordado_con, patients(*)';
+const APPOINTMENT_LIST_COLUMNS = 'id, patient_id, study_type, status, date, time, observations, reported_by, asistio, arrival_state, created_at, created_by, doctor_id, es_sobreturno, sobreturno_acordado_con, origen, revision, patients(*)';
 
 function mapPatient(p: any): Patient {
   return {
@@ -79,6 +79,8 @@ function mapAppointment(a: any): Appointment {
     createdAt: a.created_at,
     doctorId: a.doctor_id ?? null,
     esSobreturno: !!a.es_sobreturno,
+    origen: a.origen ?? 'secretaria',
+    revision: a.revision ?? null,
     sobreturnoAcordadoCon: a.sobreturno_acordado_con ?? null,
   };
 }

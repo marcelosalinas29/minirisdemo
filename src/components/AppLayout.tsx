@@ -1,6 +1,6 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Calendar, Users, PlusCircle, LogOut, Search, X, MessageSquare, History, Menu, Settings, FileUp, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { Calendar, Users, PlusCircle, LogOut, Search, X, MessageSquare, History, Menu, Settings, FileUp, PanelLeftClose, PanelLeftOpen, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import { useAuth } from '@/contexts/AuthContext';
@@ -30,7 +30,7 @@ const AppLayout = ({ children, title }: AppLayoutProps) => {
   const navItems = isViewer ? [{ path: '/consultor', icon: Search, label: 'Buscar estudios' }] : allNavItems;
   const [menuOpen, setMenuOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const sideItems = isViewer ? navItems : [...navItems, { path: '/importar', icon: FileUp, label: 'Importar' }, { path: '/schedule', icon: Settings, label: 'Configuración' }];
+  const sideItems = isViewer ? navItems : [...navItems, { path: '/turnos-web', icon: Globe, label: 'Turnos web' }, { path: '/importar', icon: FileUp, label: 'Importar' }, { path: '/schedule', icon: Settings, label: 'Configuración' }];
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [commOpen, setCommOpen] = useState(false);

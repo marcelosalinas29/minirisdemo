@@ -14,6 +14,8 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useClinicStore } from '@/store/useClinicStore';
 import { useScheduleStore } from '@/store/useScheduleStore';
+import CoberturaInput from '@/components/CoberturaInput';
+import { useCoberturas } from '@/lib/coberturas';
 import { toast } from 'sonner';
 import { Save, Edit2, X, ClipboardList, Plus, Trash2, CalendarDays, UserCheck, Lock } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -283,7 +285,7 @@ const DailyView = ({ appointments, selectedDate, doctorSlots, patientsWithHistor
       if (editData.patientName !== apt.patient.name) patientChanges.name = editData.patientName;
       if (editData.patientDni !== (apt.patient.dni || '')) patientChanges.dni = editData.patientDni;
       if (editData.patientPhone !== apt.patient.phone) patientChanges.phone = editData.patientPhone;
-      if (editData.patientObraSocial !== (apt.patient.obraSocial || '')) patientChanges.obraSocial = editData.patientObraSocial;
+      if (editData.patientObraSocial !== (apt.patient.obraSocial || '')) patientChanges.obraSocial = useCoberturas.getState().oficial(editData.patientObraSocial);
       if (editData.patientFechaNacimiento !== (apt.patient.fechaNacimiento || '')) patientChanges.fechaNacimiento = editData.patientFechaNacimiento;
       if (Object.keys(patientChanges).length > 0) await updatePatient(apt.patientId, patientChanges);
       setEditingId(null);
@@ -449,6 +451,9 @@ const DailyView = ({ appointments, selectedDate, doctorSlots, patientsWithHistor
                           SOB{apt?.doctorId && apt.doctorId !== selectedDoctorId ? ` · ${doctorName(apt.doctorId).split(' ').slice(0, 2).join(' ')}` : ''}
                         </span>
                       )}
+                      {apt && apt.origen && apt.origen !== 'secretaria' && (
+                        <span className={`ml-1 text-[9px] font-bold ${apt.revision === 'pendiente' ? 'text-status-late' : 'text-primary'}`} title={apt.revision === 'pendiente' ? 'Pedido por la web. Falta confirmarlo en Turnos web.' : 'Pedido por la web, confirmado.'}>WEB{apt.revision === 'pendiente' && apt.status === 'pending' ? ' · REVISAR' : ''}</span>
+                      )}
                       {apt && !apt.esSobreturno && !extra && apt.doctorId && apt.status === 'pending' && !worksAt(apt.doctorId, apt.date, apt.time) && (
                         <span className="ml-1 text-[9px] text-status-missed font-bold" title={`${doctorName(apt.doctorId)} ya no atiende a esta hora. Hay que mover el turno.`}>⚠ FUERA DE HORARIO</span>
                       )}
@@ -553,7 +558,7 @@ const DailyView = ({ appointments, selectedDate, doctorSlots, patientsWithHistor
                         </td>
                         <td data-label="Obra Social" className="p-1.5 border border-border text-muted-foreground">
                           {isEditing ? (
-                            <Input value={editData.patientObraSocial} onChange={(e) => setEditData(d => ({ ...d, patientObraSocial: e.target.value.toUpperCase() }))} className="h-7 text-xs uppercase" placeholder="Obra Social" />
+                            <CoberturaInput value={editData.patientObraSocial} onValue={(v) => setEditData(d => ({ ...d, patientObraSocial: v }))} className="h-7 text-xs uppercase" placeholder="Obra Social" />
                           ) : (
                             apt.patient.obraSocial || '-'
                           )}

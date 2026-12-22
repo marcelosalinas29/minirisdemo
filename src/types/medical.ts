@@ -48,6 +48,8 @@ export interface Appointment {
   createdAt: string;
   doctorId?: string | null; // médico asignado al turno (los turnos viejos no tienen)
   sobreturnoAcordadoCon?: string | null; // con quién se acordó un sobreturno fuera del horario del médico
+  origen?: string; // 'secretaria' | 'web' | 'whatsapp'
+  revision?: string | null; // 'pendiente' = lo pidió el paciente y falta que la secretaría lo confirme
   esSobreturno?: boolean; // se atiende por encima de la agenda: no ocupa ni bloquea horarios
 }
 

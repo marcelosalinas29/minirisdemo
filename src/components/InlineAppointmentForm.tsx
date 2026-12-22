@@ -3,6 +3,8 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useClinicStore } from '@/store/useClinicStore';
 import { toast } from 'sonner';
+import CoberturaInput from '@/components/CoberturaInput';
+import { useCoberturas } from '@/lib/coberturas';
 import { Check, X, Search, FileText } from 'lucide-react';
 import StudyTypeSelector from '@/components/StudyTypeSelector';
 import { verifyPlacement } from '@/lib/agendaCheck';
@@ -152,7 +154,7 @@ const InlineAppointmentForm = ({ slot, date, doctorId, onCancel, onSaved }: Prop
           dniMaterno,
           name: name.trim(),
           phone: phoneToSave(phone),
-          obraSocial,
+          obraSocial: useCoberturas.getState().oficial(obraSocial),
           fechaNacimiento: fechaNacimiento || undefined,
         });
         pid = p.id;
@@ -278,9 +280,9 @@ const InlineAppointmentForm = ({ slot, date, doctorId, onCancel, onSaved }: Prop
         />
       </td>
       <td className="p-1 border border-border">
-        <Input
+        <CoberturaInput
           value={obraSocial}
-          onChange={(e) => setObraSocial(e.target.value.toUpperCase())}
+          onValue={setObraSocial}
           placeholder="O.S."
           className="h-6 text-xs uppercase"
           onKeyDown={handleKeyDown}

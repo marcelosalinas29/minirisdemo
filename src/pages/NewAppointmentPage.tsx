@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { format, getDay } from 'date-fns';
 import { es } from 'date-fns/locale';
 import AppLayout from '@/components/AppLayout';
+import CoberturaInput from '@/components/CoberturaInput';
+import { useCoberturas } from '@/lib/coberturas';
 import { useClinicStore } from '@/store/useClinicStore';
 import { useScheduleStore } from '@/store/useScheduleStore';
 import { checkPlacement, secondSlotsOf, type SlottedAppointment } from '@/lib/agendaRules';
@@ -272,7 +274,7 @@ const NewAppointmentPage = () => {
           name,
           phone: phoneToSave(phone),
           fechaNacimiento,
-          obraSocial,
+          obraSocial: useCoberturas.getState().oficial(obraSocial),
         });
         patientId = patient.id;
       }
@@ -378,7 +380,7 @@ const NewAppointmentPage = () => {
           </div>
           <div className="space-y-2">
             <Label>Obra Social</Label>
-            <Input value={obraSocial} onChange={(e) => setObraSocial(e.target.value)} placeholder="OSDE, IOSFA, etc." />
+            <CoberturaInput value={obraSocial} onValue={setObraSocial} placeholder="Elegí de la lista o escribí" />
           </div>
         </div>
 

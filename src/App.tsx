@@ -12,6 +12,7 @@ import AppointmentPage from "./pages/AppointmentPage";
 import NewAppointmentPage from "./pages/NewAppointmentPage";
 import HistoryPage from "./pages/HistoryPage";
 import ImportStudiesPage from "./pages/ImportStudiesPage";
+import TurnosWebPage from "./pages/TurnosWebPage";
 import AuditPage from "./pages/AuditPage";
 import BackupPage from "./pages/BackupPage";
 import ExportPage from "./pages/ExportPage";
@@ -58,6 +59,7 @@ const App = () => (
                 <Route path="/mi-estilo" element={<ProtectedRoute><MyStylePage /></ProtectedRoute>} />
                 <Route path="/respaldo" element={<ProtectedRoute><BackupPage /></ProtectedRoute>} />
                 <Route path="/exportar" element={<ProtectedRoute><ExportPage /></ProtectedRoute>} />
+                <Route path="/turnos-web" element={<ProtectedRoute><TurnosWebPage /></ProtectedRoute>} />
                 <Route path="/auditoria" element={<ProtectedRoute><AuditPage /></ProtectedRoute>} />
                 <Route path="/importar" element={<ProtectedRoute><ImportStudiesPage /></ProtectedRoute>} />
                 <Route path="/historial" element={<ProtectedRoute><HistoryPage /></ProtectedRoute>} />

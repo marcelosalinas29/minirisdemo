@@ -50,6 +50,11 @@ function mapRealtimeAppointment(row: any, patient: any) {
     asistio: row.asistio ?? false,
     arrivalState: (row.arrival_state ?? (row.asistio ? 'arrived' : null)) as any,
     createdAt: row.created_at,
+    doctorId: row.doctor_id ?? null,
+    esSobreturno: !!row.es_sobreturno,
+    sobreturnoAcordadoCon: row.sobreturno_acordado_con ?? null,
+    origen: row.origen ?? 'secretaria',
+    revision: row.revision ?? null,
   };
 }
 
@@ -104,6 +109,7 @@ export function useRealtimeSync() {
                   observations: newRow.observations ?? a.observations,
                   reportedBy: newRow.reported_by ?? a.reportedBy,
                   asistio: newRow.asistio ?? a.asistio,
+                  revision: 'revision' in newRow ? newRow.revision : a.revision,
                   arrivalState: ('arrival_state' in newRow ? newRow.arrival_state : a.arrivalState) as any,
                 };
               }),
