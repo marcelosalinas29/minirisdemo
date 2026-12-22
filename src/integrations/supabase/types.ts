@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           arrival_state: string | null
           asistio: boolean
+          cobertura: string | null
           created_at: string
           created_by: string | null
           date: string
@@ -27,9 +28,12 @@ export type Database = {
           image_urls: string[] | null
           images: Json | null
           observations: string | null
+          origen: string
           patient_id: string
           report: string | null
           reported_by: string | null
+          revision: string | null
+          revision_motivo: string | null
           sobreturno_acordado_con: string | null
           status: string
           study_type: string
@@ -39,6 +43,7 @@ export type Database = {
         Insert: {
           arrival_state?: string | null
           asistio?: boolean
+          cobertura?: string | null
           created_at?: string
           created_by?: string | null
           date: string
@@ -48,9 +53,12 @@ export type Database = {
           image_urls?: string[] | null
           images?: Json | null
           observations?: string | null
+          origen?: string
           patient_id: string
           report?: string | null
           reported_by?: string | null
+          revision?: string | null
+          revision_motivo?: string | null
           sobreturno_acordado_con?: string | null
           status?: string
           study_type?: string
@@ -59,6 +67,7 @@ export type Database = {
         Update: {
           arrival_state?: string | null
           asistio?: boolean
+          cobertura?: string | null
           created_at?: string
           created_by?: string | null
           date?: string
@@ -68,9 +77,12 @@ export type Database = {
           image_urls?: string[] | null
           images?: Json | null
           observations?: string | null
+          origen?: string
           patient_id?: string
           report?: string | null
           reported_by?: string | null
+          revision?: string | null
+          revision_motivo?: string | null
           sobreturno_acordado_con?: string | null
           status?: string
           study_type?: string
@@ -195,6 +207,43 @@ export type Database = {
           created_at?: string
           id?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      coberturas: {
+        Row: {
+          activo: boolean
+          alias: string[]
+          autorizacion: string
+          como_se_pide: string | null
+          estudios_autorizan: string[]
+          id: string
+          nombre: string
+          trae: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          activo?: boolean
+          alias?: string[]
+          autorizacion?: string
+          como_se_pide?: string | null
+          estudios_autorizan?: string[]
+          id?: string
+          nombre: string
+          trae?: string
+          updated_at?: string
+        }
+        Update: {
+          activo?: boolean
+          alias?: string[]
+          autorizacion?: string
+          como_se_pide?: string | null
+          estudios_autorizan?: string[]
+          id?: string
+          nombre?: string
+          trae?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -384,6 +433,40 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      estudios_web: {
+        Row: {
+          activo: boolean
+          estudio: string
+          etiqueta: string
+          grupo: string
+          id: string
+          orden: number
+          preparacion: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          activo?: boolean
+          estudio: string
+          etiqueta: string
+          grupo: string
+          id: string
+          orden?: number
+          preparacion?: string
+          updated_at?: string
+        }
+        Update: {
+          activo?: boolean
+          estudio?: string
+          etiqueta?: string
+          grupo?: string
+          id?: string
+          orden?: number
+          preparacion?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       patients: {
         Row: {
@@ -590,9 +673,40 @@ export type Database = {
         }
         Returns: boolean
       }
+      puede_turnos_web: { Args: Record<PropertyKey, never>; Returns: boolean }
       purge_old_communication_records: {
         Args: Record<PropertyKey, never>
         Returns: undefined
+      }
+      web_horarios: {
+        Args: {
+          _desde?: string
+          _dias?: number
+          _doctor?: string
+          _estudios: string[]
+        }
+        Returns: {
+          doctor_id: string
+          fecha: string
+          hora: string
+          medico: string
+        }[]
+      }
+      web_reservar: {
+        Args: {
+          _apellido: string
+          _cobertura: string
+          _dni: string
+          _doctor: string
+          _estudios: string[]
+          _fecha: string
+          _hora: string
+          _nacimiento: string
+          _nombres: string
+          _origen?: string
+          _telefono: string
+        }
+        Returns: Json
       }
     }
     Enums: {
