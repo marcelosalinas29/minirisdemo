@@ -634,6 +634,50 @@ export type Database = {
         }
         Relationships: []
       }
+      web_config: {
+        Row: {
+          abierto: boolean
+          clave: string
+          id: boolean
+          updated_at: string
+          whatsapp: string
+        }
+        ComputedFields: never
+        Insert: {
+          abierto?: boolean
+          clave?: string
+          id?: boolean
+          updated_at?: string
+          whatsapp?: string
+        }
+        Update: {
+          abierto?: boolean
+          clave?: string
+          id?: boolean
+          updated_at?: string
+          whatsapp?: string
+        }
+        Relationships: []
+      }
+      web_intentos: {
+        Row: {
+          accion: string
+          creado: string
+          huella: string
+        }
+        ComputedFields: never
+        Insert: {
+          accion: string
+          creado?: string
+          huella: string
+        }
+        Update: {
+          accion?: string
+          creado?: string
+          huella?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -691,6 +735,15 @@ export type Database = {
           hora: string
           medico: string
         }[]
+      }
+      web_intento_ok: {
+        Args: {
+          _accion: string
+          _huella: string
+          _max: number
+          _minutos: number
+        }
+        Returns: boolean
       }
       web_reservar: {
         Args: {

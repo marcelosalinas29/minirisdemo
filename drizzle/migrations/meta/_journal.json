@@ -120,6 +120,13 @@
       "when": 1797969926851,
       "tag": "0016_turnos_web",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1798000718033,
+      "tag": "0017_turnos_publicos",
+      "breakpoints": true
     }
   ]
 }
