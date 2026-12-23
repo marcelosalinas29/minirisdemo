@@ -25,6 +25,7 @@ const TurnosWebPage = () => {
   const { isDoctor } = useAuth();
   const { coberturas, estudios, cargar } = useCoberturas();
   const [items, setItems] = useState<Pendiente[] | null>(null);
+  const [enlace, setEnlace] = useState('');
   const [filtro, setFiltro] = useState('pendiente');
 
   const traer = useCallback(async () => {
@@ -36,6 +37,13 @@ const TurnosWebPage = () => {
     setItems((data ?? []) as unknown as Pendiente[]);
   }, []);
   useEffect(() => { void cargar(true); void traer(); const t = setInterval(() => void traer(), 60000); return () => clearInterval(t); }, [cargar, traer]);
+
+  useEffect(() => {
+    supabase.from('web_config' as any).select('clave').maybeSingle().then(({ data }) => {
+      const clave = (data as unknown as { clave: string } | null)?.clave;
+      if (clave) setEnlace(`${window.location.origin}/pedir-turno.html#prueba=${clave}`);
+    });
+  }, []);
 
   const refrescar = () => { void traer(); void useClinicStore.getState().fetchAppointments(true); };
   const cambiar = async (p: Pendiente, upd: Record<string, unknown>, ok: string) => {
@@ -90,7 +98,13 @@ const TurnosWebPage = () => {
             {estudios.map((e) => <FilaEstudio key={e.id} e={e} editable={isDoctor} onGuardado={() => void cargar(true)} />)}
           </TabsContent>
 
-          <TabsContent value="probar" className="pt-3"><PruebaPaciente onReservado={refrescar} /></TabsContent>
+          <TabsContent value="probar" className="space-y-6 pt-3">
+            {enlace && <div className="space-y-3 rounded-lg border border-border bg-card p-4">
+              <h2 className="font-semibold">Página del paciente, sin usuario ni clave</h2>
+              <p className="text-sm">Es la página que va a usar el público. Por ahora solo abre con este enlace de prueba: no lo compartas en redes.</p>
+              <div className="flex flex-wrap gap-2"><Button asChild><a href={enlace} target="_blank" rel="noopener noreferrer">Abrir la página</a></Button>
+                <Button variant="outline" onClick={() => navigator.clipboard.writeText(enlace).then(() => toast.success('Enlace copiado'), () => toast.error('No se pudo copiar'))}>Copiar enlace</Button></div>
+            </div>}<PruebaPaciente onReservado={refrescar} /></TabsContent>
         </Tabs>
       </div>
     </AppLayout>

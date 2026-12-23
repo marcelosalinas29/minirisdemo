@@ -16,7 +16,7 @@ vi.mock('@/integrations/supabase/client', () => {
   const q = (tabla: string) => {
     let upd: unknown = null;
     const o: Record<string, unknown> = {};
-    for (const m of ['select', 'neq', 'eq', 'gte', 'order', 'limit']) o[m] = () => o;
+    for (const m of ['select', 'neq', 'eq', 'gte', 'order', 'limit', 'maybeSingle']) o[m] = () => o;
     o.update = (u: unknown) => { upd = u; h.updates.push([tabla, u]); return o; };
     o.then = (ok: (v: unknown) => void) => ok({ data: upd ? [{ id: 'x' }] : tabla === 'coberturas' ? COB : tabla === 'estudios_web' ? EST : h.filas, error: null });
     return o;

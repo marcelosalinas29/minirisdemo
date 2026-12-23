@@ -3,3 +3,7 @@ project_id = "akyqwwqdhfulpfsvuzba"
 [functions.seed-demo]
 verify_jwt = false
 
+
+
+[functions.turnos-publicos]
+verify_jwt = false
